@@ -14,9 +14,15 @@
 #paquetes article a{margin-top:auto}
 @media(max-width:600px){nav.wrap .navlinks{display:flex;gap:8px;font-size:12px}nav.wrap .navlinks a{font-size:12px}nav.wrap{flex-wrap:wrap}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23f5f3ee%22%2F%3E%3Cg%20transform%3D%22translate(2)%22%3E%3Cpath%20fill%3D%22%23203e36%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%2044%2017%204h10l17%2040H34L22%2015%2010%2044z%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2235%22%20r%3D%225%22%20fill%3D%22%2373913b%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+.marca svg{display:block;width:110px;height:auto}
+@media(max-width:600px){.marca svg{width:74px}}
+@media(max-width:365px){nav.wrap{height:auto;padding:10px 0;justify-content:center}nav.wrap .navlinks{margin:0 auto}}
+</style>
 </head>
 <body>
-<header><nav class="wrap"><a class="marca" href="#inicio" aria-label="ARR Estudio, inicio">ARR<span aria-hidden="true">.</span></a><div class="navlinks"><a class="nav-packages" href="#paquetes">Paquetes</a><a href="#catalogo-completo">Servicios</a><a href="#proyectos">Portafolio</a><a href="#contacto">Contacto</a></div></nav></header>
+<header><nav class="wrap"><a class="marca" href="#inicio" aria-label="ARR Estudio, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 48" aria-hidden="true"><path fill="#203e36" fill-rule="evenodd" d="M0 44 17 4h10l17 40H34L22 15 10 44zM46 44V4h18a14 14 0 0 1 5 27l10 13H67L55 26v18zm9-32v12h9a6 6 0 0 0 0-12zM82 44V4h18a14 14 0 0 1 5 27l10 13h-12L91 26v18zm9-32v12h9a6 6 0 0 0 0-12z"/><circle cx="22" cy="35" r="5" fill="#73913b"/></svg></a><div class="navlinks"><a class="nav-packages" href="#paquetes">Paquetes</a><a href="#catalogo-completo">Servicios</a><a href="#proyectos">Portafolio</a><a href="#contacto">Contacto</a></div></nav></header>
 <main id="inicio">
 <section id="paquetes" class="wrap block packages"><h1>Mejora tu negocio desde <span>$499 MXN</span></h1><p class="lead">Organiza tus pedidos, revisa cuánto te deben o recibe solicitudes de cita mientras trabajas. Precios antes de IVA.</p><div class="package-grid">
 <article><small>PARA EMPRENDER</small><h3>Pedidos en orden</h3><strong>Desde $499 MXN</strong><p>¿Se te pierden pedidos entre los mensajes de WhatsApp?</p><ul><li>Hoja de cálculo para anotar pedidos</li><li>Fecha de entrega y estado de cada pedido</li><li>Filtro para ver entregas pendientes</li></ul><a href="#cotizar" onclick="document.querySelector('#servicio').value='Órdenes de trabajo';document.querySelector('#servicio').dispatchEvent(new Event('change'));const campo=document.querySelector('#brief textarea');if(campo&&!campo.value)campo.value='Me interesa el paquete Pedidos en orden.'">Quiero este paquete</a></article>
