@@ -22,7 +22,18 @@
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="marca" href="#inicio" aria-label="ARR Estudio, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 48" aria-hidden="true"><path fill="#203e36" fill-rule="evenodd" d="M0 44 17 4h10l17 40H34L22 15 10 44zM46 44V4h18a14 14 0 0 1 5 27l10 13H67L55 26v18zm9-32v12h9a6 6 0 0 0 0-12zM82 44V4h18a14 14 0 0 1 5 27l10 13h-12L91 26v18zm9-32v12h9a6 6 0 0 0 0-12z"/><circle cx="22" cy="35" r="5" fill="#73913b"/></svg></a><div class="navlinks"><a class="nav-packages" href="#paquetes">Paquetes</a><a href="#catalogo-completo">Servicios</a><a href="#proyectos">Portafolio</a><a href="#contacto">Contacto</a></div></nav></header>
+<header><nav class="wrap"><a class="marca" href="#inicio" aria-label="ARR Estudio, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 48" aria-hidden="true"><path fill="#203e36" fill-rule="evenodd" d="M0 44 17 4h10l17 40H34L22 15 10 44zM46 44V4h18a14 14 0 0 1 5 27l10 13H67L55 26v18zm9-32v12h9a6 6 0 0 0 0-12zM82 44V4h18a14 14 0 0 1 5 27l10 13h-12L91 26v18zm9-32v12h9a6 6 0 0 0 0-12z"/><circle cx="22" cy="35" r="5" fill="#73913b"/><g id="gorro-arr" display="none"><g transform="rotate(-12 22 4)"><path fill="#bd3039" d="M10 4Q14-19 29-16Q38-15 41-5L32-8 34 4Z"/><g fill="#fffdf5" stroke="#bac6ba" stroke-width=".9"><rect x="8" y="1" width="28" height="7" rx="3.5"/><circle cx="41" cy="-5" r="4.5"/></g></g></g></svg></a><div class="navlinks"><a class="nav-packages" href="#paquetes">Paquetes</a><a href="#catalogo-completo">Servicios</a><a href="#proyectos">Portafolio</a><a href="#contacto">Contacto</a></div></nav></header>
+<script>
+if(new Date().getMonth()===11){
+  const hat=document.getElementById('gorro-arr');
+  hat.removeAttribute('display');
+  hat.ownerSVGElement.setAttribute('viewBox','0 -21 116 69');
+  hat.ownerSVGElement.style.maxHeight='58px';
+  const icon=document.querySelector('link[rel="icon"]');
+  const art=decodeURIComponent(icon.href.split(',')[1]);
+  icon.href='data:image/svg+xml,'+encodeURIComponent(art.replace('0 0 48 48','-10 -21 69 69').replace('</svg>','<g transform="translate(2)">'+hat.innerHTML+'</g></svg>'));
+}
+</script>
 <main id="inicio">
 <section id="paquetes" class="wrap block packages"><h1>Mejora tu negocio desde <span>$499 MXN</span></h1><p class="lead">Organiza tus pedidos, revisa cuánto te deben o recibe solicitudes de cita mientras trabajas. Precios antes de IVA.</p><div class="package-grid">
 <article><small>PARA EMPRENDER</small><h3>Pedidos en orden</h3><strong>Desde $499 MXN</strong><p>¿Se te pierden pedidos entre los mensajes de WhatsApp?</p><ul><li>Hoja de cálculo para anotar pedidos</li><li>Fecha de entrega y estado de cada pedido</li><li>Filtro para ver entregas pendientes</li></ul><a href="#cotizar" onclick="document.querySelector('#servicio').value='Órdenes de trabajo';document.querySelector('#servicio').dispatchEvent(new Event('change'));const campo=document.querySelector('#brief textarea');if(campo&&!campo.value)campo.value='Me interesa el paquete Pedidos en orden.'">Quiero este paquete</a></article>
