@@ -4,11 +4,11 @@ const units = form.elements.unidades;
 const feedback = document.querySelector('#feedback');
 const packages = {
   'Identidad visual': ['Número de identidades', 'sistema visual', 'sistemas visuales', 'guía de uso y archivos editables por identidad'],
-  'Contenido y motion': ['Número de piezas', 'pieza', 'piezas', 'guion y montaje por pieza'],
+  'Videos y animaciones': ['Número de piezas', 'pieza', 'piezas', 'guion y montaje por pieza'],
   'Automatización comercial': ['Número de flujos', 'flujo', 'flujos', 'configuración y prueba por flujo']
 };
 function updateScope() {
-  const [label, singular, plural, details] = packages[service.value];
+  const [label, singular, plural, details] = packages[service.value] ?? ['Cantidad', 'unidad', 'unidades', service.value];
   document.querySelector('#unit-label').textContent = label;
   const count = units.valueAsNumber;
   document.querySelector('#scope').textContent = units.validity.valid
