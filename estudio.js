@@ -80,11 +80,27 @@ const cleanStages = [
   ['Ficha DEMO-001 · En seguimiento', 'La próxima persona que atienda a Taller Nube puede consultar el equipo, la propuesta y el acuerdo de contacto.', '']
 ];
 let cleanStep = 0;
+cleanStages.splice(0, cleanStages.length,
+ ['Recepción pendiente','Selecciona el equipo y la falla para abrir una ficha.','Registrar ingreso →'],
+ ['Ingreso registrado','Documenta el diagnóstico propuesto.','Registrar diagnóstico →'],
+ ['Diagnóstico registrado','Selecciona el servicio para preparar el presupuesto ficticio.','Preparar cotización →'],
+ ['Cotización preparada','Elige la respuesta del cliente para ver cómo cambia la siguiente tarea.','Registrar decisión →'],
+ ['Decisión registrada','Deja la próxima tarea en el historial.','Crear seguimiento →'],
+ ['Seguimiento organizado','La ficha reúne toda la atención. Reinicia para probar otra respuesta.','']
+);
+const cleanFault = document.querySelector('#clean-fault');
+const cleanService = document.querySelector('#clean-service');
+const cleanDecision = document.querySelector('#clean-decision');
+let cleanTask = '';
 function renderCleanDemo() {
   const [heading, detail, action] = cleanStages[cleanStep];
   document.querySelector('#clean-heading').textContent = heading;
   document.querySelector('#clean-detail').textContent = detail;
   cleanDevice.disabled = cleanStep > 0;
+  cleanFault.disabled = cleanStep > 0;
+  cleanService.disabled = cleanStep >= 3;
+  cleanDecision.disabled = cleanStep >= 4;
+  document.querySelector('#clean-summary').textContent = cleanStep === 0 ? 'Sin ficha · Datos ficticios' : 'DEMO-001 · Taller Nube · ' + cleanDevice.value + ' · ' + cleanFault.value + (cleanStep >= 3 ? ' · $' + cleanService.value + ' MXN ficticios' : '') + (cleanStep >= 4 ? ' · ' + cleanDecision.value + ' · Próxima tarea: ' + cleanTask : '');
   cleanAction.hidden = !action;
   cleanAction.textContent = action;
   cleanReset.hidden = cleanStep === 0;
@@ -93,25 +109,34 @@ function renderCleanDemo() {
   });
 }
 cleanAction.onclick = () => {
+  cleanTask = ['Asignar técnico y acordar entrega','Contactar en dos días para resolver dudas','Coordinar devolución sin realizar el servicio'][cleanDecision.selectedIndex];
   const events = [
     'Ingreso · ' + cleanDevice.value + ' recibido de Taller Nube. Folio DEMO-001.',
     'Cotización · Propuesta DEMO-C01 vinculada al equipo. Servicio propuesto: revisión y limpieza.',
     'Seguimiento · Llamada de ejemplo registrada. Próxima tarea: confirmar la autorización del servicio.'
   ];
+  events[1] = 'Diagnóstico de muestra · ' + cleanFault.value + '. Revisión propuesta.';
+  events[2] = 'Cotización DEMO-C01 · ' + cleanService.options[cleanService.selectedIndex].text + ' MXN ficticios.';
+  events[3] = 'Decisión · ' + cleanDecision.value + '.';
+  events[4] = 'Seguimiento · ' + cleanTask + '. Responsable ficticio: Atención de taller.';
   const entry = document.createElement('li');
   entry.textContent = events[cleanStep];
   historyList.append(entry);
   cleanStep++;
   renderCleanDemo();
-  if (cleanStep === 3) cleanReset.focus();
+  if (cleanStep === 5) cleanReset.focus();
 };
 cleanReset.onclick = () => {
   cleanStep = 0;
   historyList.replaceChildren();
   cleanDevice.selectedIndex = 0;
+  cleanFault.selectedIndex = 0;
+  cleanService.selectedIndex = 0;
+  cleanDecision.selectedIndex = 0;
   renderCleanDemo();
   cleanDevice.focus();
 };
+renderCleanDemo();
 const fechaChiapas = new Intl.DateTimeFormat('en-CA', {year:'numeric',month:'2-digit',timeZone:'America/Mexico_City'}).formatToParts(new Date());
 const mesPromocional = fechaChiapas.some(p=>p.type==='year' && p.value==='2026') && fechaChiapas.some(p=>p.type==='month' && p.value==='12');
 document.querySelector('#navidad-arr').hidden = !mesPromocional;
